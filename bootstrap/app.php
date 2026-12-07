@@ -11,8 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        
-        // --- TAMBAHKAN BARIS INI UNTUK MENDAFTARKAN MIDDLEWARE ---
+
+        // Percayai proxy Railway agar URL gambar/CSS memakai https://
+        $middleware->trustProxies(at: '*');
+
+        // Alias middleware admin
         $middleware->alias([
             'admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
